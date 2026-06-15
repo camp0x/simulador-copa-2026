@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Copa do Mundo 2026</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Simulador</p>
+      <h1>Copa do Mundo 2026</h1>
+      <p class="subtitle">
+        Fase de grupos com classificação automática, resultados persistidos e preparação para mata-mata.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-reset" class="btn btn-danger" type="button">
+        Resetar simulação
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="panel">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Fase 1</p>
+          <h2>Fase de grupos</h2>
+        </div>
+        <p class="hint">Jogos oficiais e salvos ficam bloqueados.</p>
+      </div>
+
+      <div id="groups-root" class="groups-grid"></div>
+    </section>
+
+    <section class="panel knockout-panel">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Fase 2</p>
+          <h2>Mata-mata</h2>
+        </div>
+        <p class="hint">Estrutura preparada para oitavas, quartas, semi e final.</p>
+      </div>
+
+      <div id="knockout-root" class="knockout-grid"></div>
+    </section>
+  </main>
+
+  <template id="group-template">
+    <article class="group-card">
+      <div class="group-header">
+        <h3></h3>
+        <span class="badge">4 seleções</span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-button active" type="button" data-tab="table">Tabela</button>
+        <button class="tab-button" type="button" data-tab="matches">Jogos</button>
+      </div>
+
+      <div class="tab-content active" data-content="table">
+        <div class="table-wrapper">
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Seleção</th>
+                <th>Pts</th>
+                <th>J</th>
+                <th>V</th>
+                <th>E</th>
+                <th>D</th>
+                <th>GP</th>
+                <th>GC</th>
+                <th>SG</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" data-content="matches">
+        <div class="matches"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="./js/dados.js"></script>
+  <script src="./js/core/storage.js"></script>
+  <script src="./js/core/rankingFifa.js"></script>
+  <script src="./js/core/classificacao.js"></script>
+  <script src="./js/core/mataMata.js"></script>
+  <script src="./js/core/chaveamento.js"></script>
+  <script src="./js/ui/render.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
